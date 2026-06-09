@@ -1,4 +1,3 @@
-cat > /mnt/user-data/outputs/vaquita-drone-protection.html << 'HTMLEOF'
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,103 +37,128 @@ body::before{
 nav{
   position:relative;z-index:10;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 40px;height:60px;flex-shrink:0;
+  padding:0 20px;height:56px;flex-shrink:0;
   background:rgba(2,12,24,0.97);
   border-bottom:1px solid rgba(0,255,231,0.15);
+  gap:12px;
 }
 .logo{
-  font-family:'Orbitron',monospace;font-size:.9rem;font-weight:900;
-  color:var(--cyan);letter-spacing:.15em;white-space:nowrap;
+  font-family:'Orbitron',monospace;font-size:.78rem;font-weight:900;
+  color:var(--cyan);letter-spacing:.12em;white-space:nowrap;
 }
 .logo span{color:var(--muted);font-weight:400;}
-.nav-tabs{display:flex;gap:4px;list-style:none;}
+
+/* Mobile bottom nav */
+.nav-tabs{
+  display:flex;gap:0;list-style:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(2,12,24,0.98);
+  border-top:1px solid rgba(0,255,231,0.15);
+  height:56px;
+}
+.nav-tabs li{flex:1;}
 .nav-tabs li button{
   background:none;border:none;cursor:pointer;
   font-family:'Barlow Condensed',sans-serif;
-  font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);padding:8px 18px;
-  border-bottom:2px solid transparent;
+  font-size:.65rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border-top:2px solid transparent;
   transition:color .2s,border-color .2s;
 }
 .nav-tabs li button:hover{color:var(--cyan);}
-.nav-tabs li button.active{color:var(--cyan);border-bottom-color:var(--cyan);}
+.nav-tabs li button.active{color:var(--cyan);border-top-color:var(--cyan);}
+.tab-icon{font-size:1.1rem;line-height:1;}
 .live-badge{
-  display:flex;align-items:center;gap:7px;
-  font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--cyan);
+  display:flex;align-items:center;gap:6px;
+  font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--cyan);
   white-space:nowrap;
 }
-.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);
   animation:blink 1.5s ease-in-out infinite;box-shadow:0 0 8px var(--cyan);}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
 
 /* ── PAGES ── */
 .pages{flex:1;overflow:hidden;position:relative;z-index:1;}
-.page{display:none;height:100%;overflow-y:auto;padding:60px 80px 80px;}
+.page{display:none;height:100%;overflow-y:auto;padding:24px 20px 80px;}
 .page.active{display:block;}
 .page::-webkit-scrollbar{width:3px;}
 .page::-webkit-scrollbar-thumb{background:rgba(0,255,231,.25);}
 
 /* ── SHARED TYPOGRAPHY ── */
 .eyebrow{
-  font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--cyan);
-  letter-spacing:.25em;text-transform:uppercase;
-  display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--cyan);
+  letter-spacing:.2em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;margin-bottom:14px;
 }
 .eyebrow::before{content:'//';opacity:.45;}
 h1.big{
   font-family:'Orbitron',monospace;
-  font-size:clamp(2.8rem,7vw,6rem);font-weight:900;
-  line-height:.9;text-transform:uppercase;color:#fff;margin-bottom:14px;
+  font-size:clamp(2.2rem,11vw,5rem);font-weight:900;
+  line-height:.92;text-transform:uppercase;color:#fff;margin-bottom:12px;
 }
 h1.big em{font-style:normal;color:var(--cyan);display:block;}
 h2.sec{
   font-family:'Orbitron',monospace;
-  font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:700;
-  text-transform:uppercase;color:#fff;margin-bottom:12px;line-height:1.1;
+  font-size:clamp(1.2rem,5.5vw,2rem);font-weight:700;
+  text-transform:uppercase;color:#fff;margin-bottom:10px;line-height:1.1;
 }
 h2.sec span{color:var(--cyan);}
-.lead{font-size:1.05rem;font-weight:300;color:var(--muted);
-  max-width:540px;line-height:1.7;margin-bottom:50px;}
+.lead{font-size:.95rem;font-weight:300;color:var(--muted);
+  line-height:1.7;margin-bottom:32px;}
 
 /* ── BUTTONS ── */
 .btn-p,.btn-o{
-  font-family:'Orbitron',monospace;font-size:.75rem;font-weight:700;
-  letter-spacing:.15em;text-transform:uppercase;
-  padding:14px 32px;cursor:pointer;border:none;text-decoration:none;
+  font-family:'Orbitron',monospace;font-size:.68rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:13px 22px;cursor:pointer;border:none;text-decoration:none;
   display:inline-block;
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
   transition:all .2s;
 }
 .btn-p{background:var(--cyan);color:var(--deep);}
 .btn-p:hover{background:#fff;}
 .btn-o{background:transparent;color:var(--cyan);border:1px solid rgba(0,255,231,.4);}
 .btn-o:hover{background:var(--cyan-dim);border-color:var(--cyan);}
-.btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;}
 
 /* ── STATS BAR ── */
 .stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(2,1fr);
   background:var(--surface);
   border:1px solid rgba(0,255,231,.1);
-  margin-bottom:60px;
+  margin-bottom:36px;
 }
-.stat{padding:24px 32px;border-right:1px solid rgba(0,255,231,.07);}
-.stat:last-child{border-right:none;}
+.stat{padding:18px 16px;border-right:1px solid rgba(0,255,231,.07);border-bottom:1px solid rgba(0,255,231,.07);}
+.stat:nth-child(2n){border-right:none;}
+.stat:nth-last-child(-n+2){border-bottom:none;}
 .stat-n{
-  font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900;
+  font-family:'Orbitron',monospace;font-size:1.9rem;font-weight:900;
   color:var(--cyan);display:block;line-height:1;margin-bottom:4px;
 }
-.stat-l{font-size:.75rem;font-weight:600;color:var(--muted);
-  letter-spacing:.1em;text-transform:uppercase;}
+.stat-l{font-size:.7rem;font-weight:600;color:var(--muted);
+  letter-spacing:.08em;text-transform:uppercase;}
 
-/* ── HERO VAQUITA SVG ── */
-.hero-wrap{display:flex;align-items:center;gap:60px;flex-wrap:wrap;}
-.hero-vaq{opacity:.22;flex-shrink:0;}
+/* ── HERO SECTION ── */
+.hero-wrap{display:flex;flex-direction:column;gap:24px;margin-bottom:0;}
+.hero-vaq{display:flex;justify-content:center;}
+.sonar-wrap{position:relative;width:200px;height:200px;flex-shrink:0;margin:0 auto;}
+.s-ring{
+  position:absolute;border-radius:50%;border:1px solid var(--cyan);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:sonar 3.5s ease-out infinite;
+}
+.s-ring:nth-child(2){animation-delay:1.2s;}
+.s-ring:nth-child(3){animation-delay:2.4s;}
+@keyframes sonar{
+  0%{width:0;height:0;opacity:.7;}
+  100%{width:200px;height:200px;opacity:0;}
+}
 
 /* ── CARDS GRID ── */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:0;}
+.cards{display:grid;grid-template-columns:1fr;gap:2px;margin-top:0;}
 .card{
-  background:var(--surface);padding:40px 30px;
+  background:var(--surface);padding:28px 22px;
   position:relative;overflow:hidden;transition:background .25s;
 }
 .card::before{
@@ -145,140 +169,136 @@ h2.sec span{color:var(--cyan);}
 .card:hover::before{transform:scaleX(1);}
 .card:hover{background:#0a2540;}
 .c-num{
-  font-family:'Orbitron',monospace;font-size:2.8rem;font-weight:900;
-  color:rgba(0,255,231,.06);position:absolute;top:20px;right:24px;line-height:1;
+  font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900;
+  color:rgba(0,255,231,.06);position:absolute;top:16px;right:18px;line-height:1;
 }
-.c-icon{font-size:2rem;margin-bottom:16px;}
+.c-icon{font-size:1.7rem;margin-bottom:12px;}
 .card h3{
-  font-family:'Orbitron',monospace;font-size:.9rem;font-weight:700;
-  color:#fff;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;
+  font-family:'Orbitron',monospace;font-size:.82rem;font-weight:700;
+  color:#fff;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;
 }
-.card p{font-size:.9rem;color:var(--muted);line-height:1.7;font-weight:300;}
+.card p{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300;}
 
 /* ── DRONE SPECS ── */
-.spec-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.spec-layout{display:flex;flex-direction:column;gap:28px;}
 .drone-box{
   background:var(--surface);
   border:1px solid rgba(0,255,231,.12);
-  padding:40px;
-  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+  padding:24px;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
   position:relative;
 }
 .drone-box::after{
   content:'UNIT VSP-7 // ACTIVE';
-  font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--cyan);
-  position:absolute;bottom:10px;left:18px;letter-spacing:.15em;
+  font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--cyan);
+  position:absolute;bottom:8px;left:14px;letter-spacing:.12em;
 }
 .spec-list{list-style:none;}
 .spec-row{
   display:flex;justify-content:space-between;align-items:center;
-  padding:14px 0;border-bottom:1px solid rgba(0,255,231,.07);font-size:.88rem;
+  padding:12px 0;border-bottom:1px solid rgba(0,255,231,.07);font-size:.85rem;
+  gap:10px;
 }
 .spec-row:last-child{border-bottom:none;}
-.sk{color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.78rem;}
-.sv{font-family:'Share Tech Mono',monospace;color:var(--cyan);font-size:.82rem;}
+.sk{color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;flex-shrink:0;}
+.sv{font-family:'Share Tech Mono',monospace;color:var(--cyan);font-size:.78rem;text-align:right;}
 
 /* ── ALERT FEED ── */
 .terminal{
   background:var(--deep);border:1px solid rgba(0,255,231,.1);
-  padding:28px;font-family:'Share Tech Mono',monospace;font-size:.78rem;line-height:2.2;
-  margin-top:10px;
+  padding:18px 14px;font-family:'Share Tech Mono',monospace;font-size:.7rem;line-height:2;
+  margin-top:10px;overflow-x:auto;
 }
-.al{display:flex;gap:10px;align-items:baseline;}
-.at{color:var(--muted);min-width:70px;}
+.al{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;}
+.at{color:var(--muted);min-width:64px;font-size:.65rem;}
 .ok{color:var(--cyan);}
 .wn{color:var(--amber);}
 .dg{color:var(--red);font-weight:bold;animation:blink2 1s step-end infinite;}
 @keyframes blink2{0%,100%{opacity:1;}50%{opacity:.25;}}
-.am{color:var(--text);}
+.am{color:var(--text);font-size:.68rem;line-height:1.5;}
 
 /* ── MAP ── */
-.map-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
-.legend{display:flex;flex-direction:column;gap:10px;margin-top:30px;}
+.map-layout{display:flex;flex-direction:column;gap:28px;}
+.legend{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
 .leg{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted);}
 .ld{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
 .map-box{
-  background:var(--surface);border:1px solid rgba(0,255,231,.12);padding:14px;
-  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+  background:var(--surface);border:1px solid rgba(0,255,231,.12);padding:10px;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
 }
-.map-note{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.map-note{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:14px;}
 
 /* ── JOIN FORM ── */
-.join-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
-.form-field{margin-bottom:20px;}
+.join-layout{display:flex;flex-direction:column;gap:36px;}
+.form-field{margin-bottom:16px;}
 .form-field label{
-  display:block;font-size:.75rem;font-weight:600;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--muted);margin-bottom:7px;
+  display:block;font-size:.7rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px;
 }
 .form-field input,.form-field select,.form-field textarea{
   width:100%;background:var(--surface);
   border:1px solid rgba(0,255,231,.2);color:var(--text);
-  font-family:'Barlow Condensed',sans-serif;font-size:1rem;
-  padding:12px 16px;outline:none;transition:border-color .2s;
+  font-family:'Barlow Condensed',sans-serif;font-size:.95rem;
+  padding:12px 14px;outline:none;transition:border-color .2s;
+  -webkit-appearance:none;
 }
 .form-field input:focus,.form-field select:focus,.form-field textarea:focus{
   border-color:var(--cyan);
 }
-.form-field textarea{height:110px;resize:vertical;}
+.form-field textarea{height:100px;resize:vertical;}
 .form-field select option{background:var(--mid);}
 .form-success{
   display:none;text-align:center;padding:40px 20px;
-  font-family:'Orbitron',monospace;color:var(--cyan);font-size:1.1rem;
+  font-family:'Orbitron',monospace;color:var(--cyan);font-size:1rem;
 }
 .org-info h3{
-  font-family:'Orbitron',monospace;font-size:1rem;color:#fff;
-  text-transform:uppercase;margin-bottom:10px;margin-top:30px;
+  font-family:'Orbitron',monospace;font-size:.88rem;color:#fff;
+  text-transform:uppercase;margin-bottom:8px;margin-top:24px;
 }
 .org-info h3:first-child{margin-top:0;}
-.org-info p{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:6px;}
+.org-info p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:6px;}
 
-/* ── SONAR RINGS (mission page) ── */
-.sonar-wrap{position:relative;width:320px;height:320px;flex-shrink:0;}
-.s-ring{
-  position:absolute;border-radius:50%;border:1px solid var(--cyan);
-  top:50%;left:50%;transform:translate(-50%,-50%);
-  animation:sonar 3.5s ease-out infinite;
+/* ── ALERT STATS ── */
+.alert-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--surface);
+  border:1px solid rgba(0,255,231,.1);
+  margin-bottom:28px;
 }
-.s-ring:nth-child(2){animation-delay:1.2s;}
-.s-ring:nth-child(3){animation-delay:2.4s;}
-@keyframes sonar{
-  0%{width:0;height:0;opacity:.7;}
-  100%{width:320px;height:320px;opacity:0;}
-}
+.alert-stats .stat{border-bottom:none;}
+.alert-stats .stat:nth-child(2){border-right:1px solid rgba(0,255,231,.07);}
+.alert-stats .stat:nth-child(3){border-right:none;}
+
+/* ── SECTION SPACER ── */
+.section-gap{margin-bottom:28px;}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="logo">VAQUITA <span>SHIELD</span></div>
-  <ul class="nav-tabs">
-    <li><button class="active" onclick="showPage('mission',this)">Mission</button></li>
-    <li><button onclick="showPage('drones',this)">Drones</button></li>
-    <li><button onclick="showPage('alerts',this)">Alerts</button></li>
-    <li><button onclick="showPage('zone',this)">Zone Map</button></li>
-    <li><button onclick="showPage('join',this)">Join Us</button></li>
-  </ul>
-  <div class="live-badge"><div class="dot"></div>14 DRONES ACTIVE</div>
+  <div class="live-badge"><div class="dot"></div>14 ACTIVE</div>
 </nav>
 
 <div class="pages">
 
   <!-- ══════════ MISSION ══════════ -->
   <div class="page active" id="page-mission">
-    <div class="eyebrow">Operation Gulf Guardian — Initiated 2025</div>
+    <div class="eyebrow">Operation Gulf Guardian — 2025</div>
+
     <div class="hero-wrap">
       <div>
         <h1 class="big">PROTECT<br>THE LAST<br><em>VAQUITA</em></h1>
-        <p class="lead">Autonomous security drones patrol the 1,519 sq. mi. critical habitat in the Gulf of California — detecting illegal gill nets and warning vessels before they can harm the world's rarest marine mammal.</p>
+        <p class="lead">Autonomous drones patrol 1,519 sq. mi. of critical habitat in the Gulf of California — detecting illegal gill nets and warning vessels before they can harm the world's rarest marine mammal.</p>
         <div class="btn-row">
-          <button class="btn-p" onclick="showPage('drones',document.querySelectorAll('.nav-tabs button')[1])">Explore the System</button>
-          <button class="btn-o" onclick="showPage('alerts',document.querySelectorAll('.nav-tabs button')[2])">Live Alert Feed</button>
+          <button class="btn-p" onclick="showPage('drones',1)">Explore System</button>
+          <button class="btn-o" onclick="showPage('alerts',2)">Live Alerts</button>
         </div>
       </div>
+
       <div class="sonar-wrap">
         <div class="s-ring"></div><div class="s-ring"></div><div class="s-ring"></div>
-        <!-- Vaquita silhouette centered -->
-        <svg style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.55;" viewBox="0 0 260 140" width="220" xmlns="http://www.w3.org/2000/svg">
+        <svg style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.55;" viewBox="0 0 260 140" width="170" xmlns="http://www.w3.org/2000/svg">
           <path d="M10,70 Q40,35 100,42 Q160,48 190,70 Q210,84 195,96 Q165,112 120,106 Q55,102 25,90 Q8,82 10,70Z" fill="#00ffe7"/>
           <path d="M190,70 Q220,52 250,38 Q238,78 210,90 Q196,96 190,70Z" fill="#00ffe7"/>
           <circle cx="36" cy="64" r="5" fill="#020c18"/>
@@ -288,18 +308,18 @@ h2.sec span{color:var(--cyan);}
       </div>
     </div>
 
-    <div class="stats">
+    <div class="stats section-gap" style="margin-top:32px;">
       <div class="stat"><span class="stat-n">10</span><span class="stat-l">Vaquitas Remaining</span></div>
-      <div class="stat"><span class="stat-n">14</span><span class="stat-l">Active Patrol Drones</span></div>
+      <div class="stat"><span class="stat-n">14</span><span class="stat-l">Active Drones</span></div>
       <div class="stat"><span class="stat-n">1,519</span><span class="stat-l">Sq. Miles Monitored</span></div>
-      <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">Continuous Coverage</span></div>
+      <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">Coverage</span></div>
     </div>
 
-    <h2 class="sec">Why <span>Vaquitas</span> Are Critically Endangered</h2>
-    <p class="lead" style="max-width:700px;">The vaquita — <em>Phocoena sinus</em> — lives only in a 1,519 sq. mi. pocket of the northern Gulf of California. Gill nets set for the illegal totoaba fish trap and drown vaquitas as bycatch. From hundreds in the 1990s to just 10 individuals today, the species faces extinction within years without immediate, sustained protection.</p>
+    <h2 class="sec">Why <span>Vaquitas</span> Are Endangered</h2>
+    <p class="lead">The vaquita — <em>Phocoena sinus</em> — lives only in a 1,519 sq. mi. pocket of the northern Gulf of California. Gill nets set for the illegal totoaba fish trap and drown vaquitas as bycatch. From hundreds in the 1990s to just 10 today, the species faces extinction without immediate action.</p>
 
     <div class="cards">
-      <div class="card"><div class="c-num">01</div><div class="c-icon">🎣</div><h3>Gill Net Bycatch</h3><p>Vaquitas entangle in gill nets set for totoaba fish and drown within minutes — the single largest cause of their decline.</p></div>
+      <div class="card"><div class="c-num">01</div><div class="c-icon">🎣</div><h3>Gill Net Bycatch</h3><p>Vaquitas entangle in gill nets and drown within minutes — the single largest cause of their decline.</p></div>
       <div class="card"><div class="c-num">02</div><div class="c-icon">🐟</div><h3>Totoaba Poaching</h3><p>Totoaba swim bladders sell for tens of thousands of dollars on black markets, driving rampant illegal fishing in the refuge.</p></div>
       <div class="card"><div class="c-num">03</div><div class="c-icon">🌊</div><h3>Tiny Habitat</h3><p>Vaquitas exist nowhere else on Earth. Loss of even a few individuals is catastrophic for a population this small.</p></div>
     </div>
@@ -309,9 +329,9 @@ h2.sec span{color:var(--cyan);}
   <div class="page" id="page-drones">
     <div class="eyebrow">Drone Technology</div>
     <h2 class="sec">The <span>VSP-7</span> Patrol System</h2>
-    <p class="lead">Six overlapping patrol sectors. Fourteen autonomous units. Zero downtime. The VSP-7 combines military-grade resilience with conservation-focused sensor payloads built for the Gulf of California.</p>
+    <p class="lead">Six overlapping sectors. Fourteen autonomous units. Zero downtime. The VSP-7 combines military-grade resilience with conservation-focused sensors built for the Gulf of California.</p>
 
-    <div class="spec-layout" style="margin-bottom:60px;">
+    <div class="spec-layout section-gap">
       <div class="drone-box">
         <svg viewBox="0 0 320 260" width="100%" xmlns="http://www.w3.org/2000/svg">
           <rect x="120" y="108" width="80" height="44" rx="8" fill="none" stroke="#00ffe7" stroke-width="1.5"/>
@@ -340,26 +360,26 @@ h2.sec span{color:var(--cyan);}
       </div>
       <div>
         <ul class="spec-list">
-          <li class="spec-row"><span class="sk">Operating Range</span><span class="sv">85 km radius</span></li>
-          <li class="spec-row"><span class="sk">Endurance</span><span class="sv">18 hrs (solar-assisted)</span></li>
-          <li class="spec-row"><span class="sk">Detection Sensors</span><span class="sv">Sonar · Thermal · Optical</span></li>
-          <li class="spec-row"><span class="sk">Acoustic Monitor</span><span class="sv">Passive 100–150 kHz</span></li>
-          <li class="spec-row"><span class="sk">Alert Broadcast</span><span class="sv">AIS · VHF · Loudspeaker</span></li>
-          <li class="spec-row"><span class="sk">Water Resistance</span><span class="sv">IP68 — Sea State 4</span></li>
-          <li class="spec-row"><span class="sk">Comms Uplink</span><span class="sv">Satellite · LTE · Mesh</span></li>
-          <li class="spec-row"><span class="sk">Recharge Method</span><span class="sv">Solar buoy station</span></li>
+          <li class="spec-row"><span class="sk">Range</span><span class="sv">85 km radius</span></li>
+          <li class="spec-row"><span class="sk">Endurance</span><span class="sv">18 hrs (solar)</span></li>
+          <li class="spec-row"><span class="sk">Sensors</span><span class="sv">Sonar · Thermal · Optical</span></li>
+          <li class="spec-row"><span class="sk">Acoustic</span><span class="sv">Passive 100–150 kHz</span></li>
+          <li class="spec-row"><span class="sk">Alert Broadcast</span><span class="sv">AIS · VHF · Speaker</span></li>
+          <li class="spec-row"><span class="sk">Water Resistance</span><span class="sv">IP68 · Sea State 4</span></li>
+          <li class="spec-row"><span class="sk">Comms</span><span class="sv">Satellite · LTE · Mesh</span></li>
+          <li class="spec-row"><span class="sk">Recharge</span><span class="sv">Solar buoy station</span></li>
         </ul>
       </div>
     </div>
 
-    <h2 class="sec" style="margin-bottom:20px;">How It <span>Works</span></h2>
+    <h2 class="sec section-gap">How It <span>Works</span></h2>
     <div class="cards">
-      <div class="card"><div class="c-num">01</div><div class="c-icon">🛸</div><h3>Autonomous Patrol</h3><p>Solar-assisted drones run pre-programmed routes across all 1,519 sq. mi. of the vaquita refuge using sonar and camera arrays.</p></div>
-      <div class="card"><div class="c-num">02</div><div class="c-icon">🔍</div><h3>AI Threat Detection</h3><p>On-board ML models identify gill net signatures and unauthorized vessels in real time, distinguishing them from legal fishing.</p></div>
-      <div class="card"><div class="c-num">03</div><div class="c-icon">📡</div><h3>Instant Warning</h3><p>Drones broadcast multilingual audio warnings to approaching vessels and simultaneously alert naval patrol units with GPS evidence.</p></div>
-      <div class="card"><div class="c-num">04</div><div class="c-icon">🚢</div><h3>Naval Coordination</h3><p>All alert data feeds live into the Mexican Navy command center and NGO partner dashboards for rapid human response.</p></div>
-      <div class="card"><div class="c-num">05</div><div class="c-icon">📊</div><h3>Population Monitoring</h3><p>Passive acoustic modules listen for vaquita clicks and whistles, building a real-time population density map.</p></div>
-      <div class="card"><div class="c-num">06</div><div class="c-icon">🔋</div><h3>Auto Recharging</h3><p>Drones return to solar buoy stations automatically, ensuring 365-day coverage with zero human intervention needed.</p></div>
+      <div class="card"><div class="c-num">01</div><div class="c-icon">🛸</div><h3>Autonomous Patrol</h3><p>Solar-assisted drones run pre-programmed routes across all 1,519 sq. mi. of the vaquita refuge.</p></div>
+      <div class="card"><div class="c-num">02</div><div class="c-icon">🔍</div><h3>AI Threat Detection</h3><p>On-board ML models identify gill net signatures and unauthorized vessels in real time.</p></div>
+      <div class="card"><div class="c-num">03</div><div class="c-icon">📡</div><h3>Instant Warning</h3><p>Drones broadcast multilingual warnings and alert naval units with GPS evidence simultaneously.</p></div>
+      <div class="card"><div class="c-num">04</div><div class="c-icon">🚢</div><h3>Naval Coordination</h3><p>All alert data feeds live into the Mexican Navy command center for rapid response.</p></div>
+      <div class="card"><div class="c-num">05</div><div class="c-icon">📊</div><h3>Population Monitoring</h3><p>Passive acoustic modules listen for vaquita clicks, building a real-time density map.</p></div>
+      <div class="card"><div class="c-num">06</div><div class="c-icon">🔋</div><h3>Auto Recharging</h3><p>Drones return to solar buoy stations automatically, ensuring 365-day coverage.</p></div>
     </div>
   </div>
 
@@ -367,32 +387,32 @@ h2.sec span{color:var(--cyan);}
   <div class="page" id="page-alerts">
     <div class="eyebrow">Real-Time Feed</div>
     <h2 class="sec">Vessel <span>Warning</span> System</h2>
-    <p class="lead">When a drone detects an unauthorized vessel or gill net, automated warnings broadcast instantly in Spanish, English, and Mandarin. Naval units are dispatched and evidence is logged automatically.</p>
+    <p class="lead">When a drone detects an unauthorized vessel or gill net, automated warnings broadcast instantly in Spanish, English, and Mandarin. Naval units are dispatched and evidence is logged.</p>
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:40px;">
-      <div class="stat"><span class="stat-n" style="font-size:1.6rem;">247</span><span class="stat-l">Vessels Warned (2025)</span></div>
-      <div class="stat"><span class="stat-n" style="font-size:1.6rem;">38</span><span class="stat-l">Nets Intercepted</span></div>
-      <div class="stat"><span class="stat-n" style="font-size:1.6rem;">0</span><span class="stat-l">Vaquita Casualties (2025)</span></div>
+    <div class="alert-stats stats">
+      <div class="stat"><span class="stat-n" style="font-size:1.5rem;">247</span><span class="stat-l">Warned (2025)</span></div>
+      <div class="stat"><span class="stat-n" style="font-size:1.5rem;">38</span><span class="stat-l">Nets Seized</span></div>
+      <div class="stat"><span class="stat-n" style="font-size:1.5rem;">0</span><span class="stat-l">Casualties</span></div>
     </div>
 
     <div class="eyebrow">Live System Log</div>
     <div class="terminal" id="log-box">
-      <div class="al"><span class="at">06:14:22</span><span class="ok">[OK]&nbsp;&nbsp;&nbsp;</span><span class="am">VSP-7 Unit 03 — Patrol Route Alpha: Clear. No threats detected.</span></div>
-      <div class="al"><span class="at">07:02:45</span><span class="ok">[OK]&nbsp;&nbsp;&nbsp;</span><span class="am">VSP-7 Unit 09 — Acoustic ping: Possible vaquita vocalization at 23.1°N 114.8°W. Logged.</span></div>
-      <div class="al"><span class="at">08:31:07</span><span class="wn">[WARN]&nbsp;</span><span class="am">VSP-7 Unit 06 — Vessel MARIA ELENA entering buffer zone. Broadcasting warning. Dist: 2.3 km.</span></div>
-      <div class="al"><span class="at">08:31:49</span><span class="ok">[OK]&nbsp;&nbsp;&nbsp;</span><span class="am">Vessel MARIA ELENA — Acknowledged. Changing course. Threat resolved.</span></div>
-      <div class="al"><span class="at">11:18:33</span><span class="dg">[DANGER]</span><span class="am">VSP-7 Unit 11 — GILL NET DETECTED at 31.4°N 114.6°W. Evidence recorded. Alerting Naval Unit 4.</span></div>
-      <div class="al"><span class="at">11:22:10</span><span class="wn">[WARN]&nbsp;</span><span class="am">Naval Patrol Unit 4 — En route. ETA 14 min. Drone holding position.</span></div>
-      <div class="al"><span class="at">11:36:58</span><span class="ok">[OK]&nbsp;&nbsp;&nbsp;</span><span class="am">Naval Unit 4 — Net confiscated. Vessel detained. No vaquita casualties confirmed.</span></div>
-      <div class="al"><span class="at">14:05:22</span><span class="ok">[OK]&nbsp;&nbsp;&nbsp;</span><span class="am">All zones nominal. 14/14 drones active. Network uptime: 99.97%</span></div>
+      <div class="al"><span class="at">06:14:22</span><span class="ok">[OK]</span><span class="am">Unit 03 — Route Alpha: Clear.</span></div>
+      <div class="al"><span class="at">07:02:45</span><span class="ok">[OK]</span><span class="am">Unit 09 — Vaquita vocalization at 23.1°N 114.8°W. Logged.</span></div>
+      <div class="al"><span class="at">08:31:07</span><span class="wn">[WARN]</span><span class="am">Unit 06 — Vessel MARIA ELENA entering buffer zone. Broadcasting warning. 2.3 km.</span></div>
+      <div class="al"><span class="at">08:31:49</span><span class="ok">[OK]</span><span class="am">MARIA ELENA — Acknowledged. Changing course. Resolved.</span></div>
+      <div class="al"><span class="at">11:18:33</span><span class="dg">[DANGER]</span><span class="am">Unit 11 — GILL NET at 31.4°N 114.6°W. Naval Unit 4 alerted.</span></div>
+      <div class="al"><span class="at">11:22:10</span><span class="wn">[WARN]</span><span class="am">Naval Unit 4 — En route. ETA 14 min.</span></div>
+      <div class="al"><span class="at">11:36:58</span><span class="ok">[OK]</span><span class="am">Naval Unit 4 — Net confiscated. No vaquita casualties.</span></div>
+      <div class="al"><span class="at">14:05:22</span><span class="ok">[OK]</span><span class="am">All zones nominal. 14/14 drones active. Uptime: 99.97%</span></div>
     </div>
 
-    <div style="margin-top:30px;">
+    <div style="margin-top:24px;">
       <div class="eyebrow">Warning Protocol</div>
-      <div class="cards" style="margin-top:0;">
-        <div class="card"><div class="c-num">1</div><h3 style="color:var(--cyan);">Buffer Zone Entry</h3><p>Vessel detected entering 5 km buffer. Drone broadcasts audio warning in 3 languages via loudspeaker and AIS message.</p></div>
-        <div class="card"><div class="c-num">2</div><h3 style="color:var(--amber);">Net Detection</h3><p>Sonar identifies gill net signature. Drone circles, records GPS evidence, and immediately pages naval patrol units.</p></div>
-        <div class="card"><div class="c-num">3</div><h3 style="color:var(--red);">Naval Response</h3><p>Navy dispatched with full drone evidence package. Drone maintains station until handoff. All data archived for prosecution.</p></div>
+      <div class="cards">
+        <div class="card"><div class="c-num">1</div><h3 style="color:var(--cyan);">Buffer Zone Entry</h3><p>Vessel enters 5 km buffer. Drone broadcasts audio warning in 3 languages via loudspeaker and AIS.</p></div>
+        <div class="card"><div class="c-num">2</div><h3 style="color:var(--amber);">Net Detection</h3><p>Sonar identifies gill net. Drone records GPS evidence and immediately pages naval patrol units.</p></div>
+        <div class="card"><div class="c-num">3</div><h3 style="color:var(--red);">Naval Response</h3><p>Navy dispatched with full evidence package. Drone holds position until handoff for prosecution.</p></div>
       </div>
     </div>
   </div>
@@ -400,74 +420,62 @@ h2.sec span{color:var(--cyan);}
   <!-- ══════════ ZONE MAP ══════════ -->
   <div class="page" id="page-zone">
     <div class="eyebrow">Protected Zone</div>
-    <h2 class="sec">Gulf of California <span>Refuge Area</span></h2>
+    <h2 class="sec">Gulf of California <span>Refuge</span></h2>
 
     <div class="map-layout">
-      <div>
-        <p class="map-note">The vaquita refuge covers 1,519 square miles in the northern Gulf of California — encompassing the Colorado River Delta, one of Earth's most biodiverse marine environments. Drone patrol routes are divided into 6 overlapping sectors, each with 2–3 units ensuring redundant coverage. Buffer zones extend 5 km beyond the official refuge boundary.</p>
-
-        <div class="legend">
-          <div class="leg"><div class="ld" style="background:#00ffe7;box-shadow:0 0 5px #00ffe7"></div>Core Vaquita Refuge (active drone patrol)</div>
-          <div class="leg"><div class="ld" style="background:#ffb400"></div>Buffer Warning Zone (vessel alerts triggered)</div>
-          <div class="leg"><div class="ld" style="background:#ff3b3b"></div>Confirmed Gill Net Interception Points</div>
-          <div class="leg"><div class="ld" style="background:#4a90e2"></div>Naval Patrol Anchor Points</div>
-          <div class="leg"><div class="ld" style="background:#00ffe7;border:1px solid #00ffe7"></div>Active Drone Positions</div>
-        </div>
-
-        <div style="margin-top:36px;">
-          <div class="eyebrow">Sector Coverage</div>
-          <ul class="spec-list">
-            <li class="spec-row"><span class="sk">Sector Alpha</span><span class="sv">Units 01–03 · NW Quadrant</span></li>
-            <li class="spec-row"><span class="sk">Sector Bravo</span><span class="sv">Units 04–06 · NE Quadrant</span></li>
-            <li class="spec-row"><span class="sk">Sector Charlie</span><span class="sv">Units 07–09 · Central</span></li>
-            <li class="spec-row"><span class="sk">Sector Delta</span><span class="sv">Units 10–11 · Colorado Delta</span></li>
-            <li class="spec-row"><span class="sk">Sector Echo</span><span class="sv">Units 12–13 · SW Buffer</span></li>
-            <li class="spec-row"><span class="sk">Sector Foxtrot</span><span class="sv">Unit 14 · Roving Reserve</span></li>
-          </ul>
-        </div>
-      </div>
-
       <div class="map-box">
         <svg viewBox="0 0 380 480" width="100%" xmlns="http://www.w3.org/2000/svg">
           <rect width="380" height="480" fill="#020c18"/>
-          <!-- Baja peninsula -->
           <path d="M55,15 L75,75 L70,155 L65,235 L76,295 L87,355 L97,415 L92,465 L75,480 L38,480 L38,15Z" fill="rgba(0,255,231,0.045)"/>
           <path d="M55,15 L75,75 L70,155 L65,235 L76,295 L87,355 L97,415 L92,465" fill="none" stroke="rgba(0,255,231,.3)" stroke-width="1"/>
-          <!-- Mainland Mexico -->
           <path d="M195,15 L215,55 L235,115 L245,175 L235,235 L225,295 L215,355 L205,415 L195,465 L380,465 L380,15Z" fill="rgba(0,255,231,0.03)"/>
           <path d="M195,15 L215,55 L235,115 L245,175 L235,235 L225,295 L215,355 L205,415 L195,465" fill="none" stroke="rgba(0,255,231,.18)" stroke-width="1"/>
-          <!-- Gulf water fill -->
           <path d="M75,75 Q115,55 155,65 Q195,75 215,75 L215,55 L195,15 L55,15 L75,75Z" fill="rgba(4,30,54,.6)"/>
-          <!-- Buffer zone -->
           <ellipse cx="142" cy="125" rx="83" ry="70" fill="none" stroke="rgba(255,180,0,.28)" stroke-width="1" stroke-dasharray="3,6"/>
-          <!-- Refuge zone -->
           <ellipse cx="142" cy="125" rx="58" ry="48" fill="rgba(0,255,231,.07)" stroke="#00ffe7" stroke-width="1.5" stroke-dasharray="6,4"/>
           <text x="142" y="129" font-family="Share Tech Mono" font-size="8" fill="#00ffe7" text-anchor="middle">REFUGE ZONE</text>
-          <!-- Colorado Delta -->
           <path d="M142,78 Q150,55 162,36 Q152,62 142,78Z" fill="rgba(0,255,231,.3)"/>
           <text x="165" y="44" font-family="Share Tech Mono" font-size="7" fill="#5a8fa8">COLORADO</text>
           <text x="165" y="54" font-family="Share Tech Mono" font-size="7" fill="#5a8fa8">RIVER DELTA</text>
-          <!-- Drones -->
           <circle cx="125" cy="96" r="5" fill="none" stroke="#00ffe7" stroke-width="1.5"/><circle cx="125" cy="96" r="2" fill="#00ffe7"/>
           <circle cx="163" cy="106" r="5" fill="none" stroke="#00ffe7" stroke-width="1.5"/><circle cx="163" cy="106" r="2" fill="#00ffe7"/>
           <circle cx="116" cy="140" r="5" fill="none" stroke="#00ffe7" stroke-width="1.5"/><circle cx="116" cy="140" r="2" fill="#00ffe7"/>
           <circle cx="170" cy="144" r="5" fill="none" stroke="#00ffe7" stroke-width="1.5"/><circle cx="170" cy="144" r="2" fill="#00ffe7"/>
-          <!-- Interceptions -->
           <circle cx="150" cy="160" r="4" fill="#ff3b3b" opacity=".85"/>
           <circle cx="106" cy="116" r="4" fill="#ff3b3b" opacity=".65"/>
-          <!-- Naval -->
           <rect x="82" y="184" width="8" height="8" fill="#4a90e2" opacity=".85"/>
           <rect x="190" y="140" width="8" height="8" fill="#4a90e2" opacity=".85"/>
-          <!-- San Felipe -->
           <circle cx="92" cy="190" r="3" fill="#ffb400"/>
           <text x="100" y="193" font-family="Share Tech Mono" font-size="7" fill="#ffb400">SAN FELIPE</text>
-          <!-- Scale -->
           <line x1="268" y1="448" x2="348" y2="448" stroke="rgba(0,255,231,.4)" stroke-width="1"/>
           <text x="308" y="460" font-family="Share Tech Mono" font-size="7" fill="#5a8fa8" text-anchor="middle">100 km</text>
-          <!-- Compass -->
           <text x="330" y="28" font-family="Share Tech Mono" font-size="10" fill="rgba(0,255,231,.5)" text-anchor="middle">N</text>
           <line x1="330" y1="33" x2="330" y2="52" stroke="rgba(0,255,231,.4)" stroke-width="1"/>
         </svg>
+      </div>
+
+      <div>
+        <p class="map-note">The vaquita refuge covers 1,519 sq. mi. in the northern Gulf of California. Patrol routes are divided into 6 overlapping sectors with 2–3 units each, ensuring redundant coverage. Buffer zones extend 5 km beyond the refuge boundary.</p>
+
+        <div class="legend">
+          <div class="leg"><div class="ld" style="background:#00ffe7;box-shadow:0 0 5px #00ffe7"></div>Core Refuge (active drone patrol)</div>
+          <div class="leg"><div class="ld" style="background:#ffb400"></div>Buffer Warning Zone</div>
+          <div class="leg"><div class="ld" style="background:#ff3b3b"></div>Gill Net Interception Points</div>
+          <div class="leg"><div class="ld" style="background:#4a90e2"></div>Naval Patrol Anchor Points</div>
+          <div class="leg"><div class="ld" style="background:#00ffe7;border:1px solid #00ffe7"></div>Active Drone Positions</div>
+        </div>
+
+        <div style="margin-top:24px;">
+          <div class="eyebrow">Sector Coverage</div>
+          <ul class="spec-list">
+            <li class="spec-row"><span class="sk">Alpha</span><span class="sv">Units 01–03 · NW</span></li>
+            <li class="spec-row"><span class="sk">Bravo</span><span class="sv">Units 04–06 · NE</span></li>
+            <li class="spec-row"><span class="sk">Charlie</span><span class="sv">Units 07–09 · Central</span></li>
+            <li class="spec-row"><span class="sk">Delta</span><span class="sv">Units 10–11 · Delta</span></li>
+            <li class="spec-row"><span class="sk">Echo</span><span class="sv">Units 12–13 · SW Buffer</span></li>
+            <li class="spec-row"><span class="sk">Foxtrot</span><span class="sv">Unit 14 · Reserve</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -476,7 +484,7 @@ h2.sec span{color:var(--cyan);}
   <div class="page" id="page-join">
     <div class="eyebrow">Get Involved</div>
     <h2 class="sec">Join the <span>Mission</span></h2>
-    <p class="lead">With only 10 vaquitas remaining, every contribution directly funds drone deployment, maintenance, and naval coordination. Choose how you want to help.</p>
+    <p class="lead">With only 10 vaquitas remaining, every contribution directly funds drone deployment, maintenance, and naval coordination.</p>
 
     <div class="join-layout">
       <div>
@@ -502,13 +510,13 @@ h2.sec span{color:var(--cyan);}
           </div>
           <div class="form-field">
             <label>Message (optional)</label>
-            <textarea id="f-msg" placeholder="Tell us about your interest or organization…"></textarea>
+            <textarea id="f-msg" placeholder="Tell us about your interest…"></textarea>
           </div>
           <button class="btn-p" onclick="submitForm()">Submit &amp; Join</button>
         </div>
         <div class="form-success" id="join-success">
           ✦ THANK YOU ✦<br>
-          <span style="font-family:'Barlow Condensed';font-size:1rem;color:var(--muted);font-weight:300;display:block;margin-top:10px;">
+          <span style="font-family:'Barlow Condensed';font-size:.95rem;color:var(--muted);font-weight:300;display:block;margin-top:10px;">
             We'll be in touch soon. Every person counts.
           </span>
         </div>
@@ -531,19 +539,30 @@ h2.sec span{color:var(--cyan);}
         <p>WWF · Sea Shepherd · IUCN · CIRVA<br>Mexican Secretary of Environment · VaquitaCPR</p>
 
         <h3>Legal Framework</h3>
-        <p>Operations are conducted under the 2015 Presidential gill net ban and in coordination with Mexico's National Commission of Natural Protected Areas (CONANP).</p>
+        <p>Operations are conducted under the 2015 Presidential gill net ban in coordination with Mexico's CONANP.</p>
       </div>
     </div>
   </div>
 
 </div><!-- /pages -->
 
+<!-- Bottom navigation -->
+<ul class="nav-tabs">
+  <li><button class="active" onclick="showPage('mission',0)"><span class="tab-icon">🐬</span>Mission</button></li>
+  <li><button onclick="showPage('drones',1)"><span class="tab-icon">🛸</span>Drones</button></li>
+  <li><button onclick="showPage('alerts',2)"><span class="tab-icon">📡</span>Alerts</button></li>
+  <li><button onclick="showPage('zone',3)"><span class="tab-icon">🗺</span>Map</button></li>
+  <li><button onclick="showPage('join',4)"><span class="tab-icon">✦</span>Join</button></li>
+</ul>
+
 <script>
-function showPage(id, btn) {
+const pages = ['mission','drones','alerts','zone','join'];
+function showPage(id, idx) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + id).classList.add('active');
-  btn.classList.add('active');
+  document.querySelectorAll('.nav-tabs button')[idx].classList.add('active');
+  document.getElementById('page-' + id).scrollTop = 0;
 }
 
 function submitForm() {
@@ -560,4 +579,3 @@ function submitForm() {
 </script>
 </body>
 </html>
-HTMLEOF
